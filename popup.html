@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoSwipe</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-shell" id="app" data-platform="youtube">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M9 8.5h9.5a5.5 5.5 0 0 1 5.5 5.5v3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="m20.5 13.5 3.5 3.5 3.5-3.5M23 23.5h-9.5A5.5 5.5 0 0 1 8 18v-3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="m11.5 18.5-3.5-3.5-3.5 3.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>AutoSwipe</h1>
+          <p>Your feed, hands-free.</p>
+        </div>
+      </div>
+      <div class="status-pill" id="status-pill" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="status-text">Off</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="platform-section" aria-labelledby="platform-heading">
+        <div class="section-heading">
+          <h2 id="platform-heading">CHOOSE A PLATFORM</h2>
+          <span>Pick your feed</span>
+        </div>
+        <div class="platform-grid" role="group" aria-label="Platform">
+          <button class="platform-option is-selected" type="button" data-platform="youtube" aria-pressed="true">
+            <span class="platform-icon youtube-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M21.1 7.1a2.7 2.7 0 0 0-1.9-1.9C17.5 4.75 12 4.75 12 4.75s-5.5 0-7.2.45A2.7 2.7 0 0 0 2.9 7.1 28 28 0 0 0 2.45 12c0 1.65.15 3.3.45 4.9a2.7 2.7 0 0 0 1.9 1.9c1.7.45 7.2.45 7.2.45s5.5 0 7.2-.45a2.7 2.7 0 0 0 1.9-1.9c.3-1.6.45-3.25.45-4.9s-.15-3.3-.45-4.9Z" fill="currentColor"/>
+                <path d="m10 15.2 5.2-3.2L10 8.8v6.4Z" fill="#111318"/>
+              </svg>
+            </span>
+            <span class="platform-name">Shorts</span>
+            <span class="selected-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" fill="none"><path d="m3 6.2 2 2 4-4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+
+          <button class="platform-option" type="button" data-platform="instagram" aria-pressed="false">
+            <span class="platform-icon instagram-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" stroke="currentColor" stroke-width="2.2"/>
+                <circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="2.2"/>
+                <circle cx="17.4" cy="6.7" r="1.2" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="platform-name">Reels</span>
+            <span class="selected-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" fill="none"><path d="m3 6.2 2 2 4-4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+
+          <button class="platform-option" type="button" data-platform="tiktok" aria-pressed="false">
+            <span class="platform-icon tiktok-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M14.2 3.5v10.9a4.55 4.55 0 1 1-3.8-4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M14.2 3.5c.5 3 2.1 4.7 5.3 5.1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="platform-name">TikTok</span>
+            <span class="selected-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12" fill="none"><path d="m3 6.2 2 2 4-4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="control-card" aria-labelledby="autoswipe-heading">
+        <div class="control-heading">
+          <div class="selected-platform-title">
+            <span class="selected-platform-icon" id="selected-platform-icon" aria-hidden="true"></span>
+            <div>
+              <p class="platform-eyebrow" id="platform-eyebrow">YOUTUBE SHORTS</p>
+              <h2 id="autoswipe-heading">Auto-swipe</h2>
+            </div>
+          </div>
+          <button class="master-switch" id="enabled-toggle" type="button" role="switch" aria-checked="false" aria-label="Enable auto-swipe for YouTube Shorts">
+            <span class="switch-knob"></span>
+          </button>
+        </div>
+        <p class="control-description" id="control-description">Move to the next Short as soon as this one ends.</p>
+
+        <div class="delay-control">
+          <div class="option-label-row">
+            <div>
+              <label for="delay-range">Swipe delay</label>
+              <p>Extra time after the video ends</p>
+            </div>
+            <output id="delay-value" for="delay-range">0.5s</output>
+          </div>
+          <input id="delay-range" class="delay-range" type="range" min="0" max="5" step="0.5" value="0.5" aria-label="Swipe delay in seconds">
+          <div class="range-labels" aria-hidden="true"><span>Instant</span><span>5 seconds</span></div>
+        </div>
+
+        <div class="options-divider"></div>
+
+        <label class="option-row" for="active-tab-only">
+          <span class="option-copy">
+            <strong>Active tab only</strong>
+            <small>Pause while you’re on another tab</small>
+          </span>
+          <span class="small-switch">
+            <input id="active-tab-only" type="checkbox" checked>
+            <span class="small-switch-track" aria-hidden="true"><span></span></span>
+          </span>
+        </label>
+
+        <label class="option-row" for="show-toast">
+          <span class="option-copy">
+            <strong>Swipe notification</strong>
+            <small>Show a subtle confirmation on screen</small>
+          </span>
+          <span class="small-switch">
+            <input id="show-toast" type="checkbox" checked>
+            <span class="small-switch-track" aria-hidden="true"><span></span></span>
+          </span>
+        </label>
+      </section>
+
+      <div class="page-hint">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.25" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4.5M10 6.4v.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <p id="page-status">Open YouTube Shorts and leave the scrolling to us.</p>
+      </div>
+
+      <button class="open-platform" id="open-platform" type="button">
+        <span id="open-platform-label">Open YouTube Shorts</span>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </main>
+
+    <footer>
+      <span class="footer-spark" aria-hidden="true">✦</span>
+      <span>Runs only where you enable it</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

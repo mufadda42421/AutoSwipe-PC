@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "AutoSwipe — Shorts, Reels & TikTok",
+  "version": "1.0.0",
+  "description": "Automatically move to the next YouTube Short, Instagram Reel, or TikTok when the current video ends.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://www.youtube.com/*",
+    "*://m.youtube.com/*",
+    "*://www.instagram.com/*",
+    "*://www.tiktok.com/*"
+  ],
+  "action": {
+    "default_title": "AutoSwipe",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/shorts/*",
+        "*://m.youtube.com/shorts/*",
+        "*://www.instagram.com/reels/*",
+        "*://www.instagram.com/reel/*",
+        "*://www.tiktok.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
